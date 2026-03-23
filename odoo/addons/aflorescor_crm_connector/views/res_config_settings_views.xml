@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_crm_connector" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.crm.connector</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="CRM Connector API" string="CRM Connector API" name="aflorescor_crm_connector">
+                    <block title="API Access">
+                        <setting string="Allowed CORS Origins"
+                                 help="One origin per line. Use * to allow all origins.">
+                            <field name="crm_connector_allowed_origins"
+                                   placeholder="*&#10;https://app.example.com&#10;https://other.example.com"
+                                   style="min-height: 80px;"/>
+                        </setting>
+                    </block>
+                    <block title="Rate Limiting">
+                        <setting string="Enable Rate Limiting"
+                                 help="Limit the number of API requests a single IP can make within a time window.">
+                            <field name="crm_connector_rate_limit_enabled"/>
+                        </setting>
+                        <setting string="Max Requests per Window"
+                                 help="Maximum number of requests a single IP can make within the time window."
+                                 invisible="not crm_connector_rate_limit_enabled">
+                            <field name="crm_connector_rate_limit_max"/>
+                        </setting>
+                        <setting string="Rate Limit Window (seconds)"
+                                 help="Duration in seconds over which the request count is measured."
+                                 invisible="not crm_connector_rate_limit_enabled">
+                            <field name="crm_connector_rate_limit_window"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
