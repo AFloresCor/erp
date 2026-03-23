@@ -1,0 +1,1 @@
+FROM docker.io/library/odoo:19.0

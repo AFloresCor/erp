@@ -1,0 +1,31 @@
+services:
+  db:
+    container_name: db
+    image: docker.io/library/postgres:18
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  odoo:
+    container_name: odoo
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./config:/etc/odoo
+      - ../../odoo/addons:/mnt/extra-addons
+      - odoo-web-data:/var/lib/odoo
+    command: sleep infinity
+
+volumes:
+  postgres-data:
+  odoo-web-data:
